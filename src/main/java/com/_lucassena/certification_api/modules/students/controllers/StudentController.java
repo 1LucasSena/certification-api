@@ -23,10 +23,9 @@ public class StudentController {
     boolean hasCertification = verifyHasCertificationUseCase.execute(verifyHasCertificationDTO);
 
     if (!hasCertification) {
-      return "Usuario já fez a prova";
+      return "Usuario pode fazer a prova";
     }
-
-    return "Usuario pode fazer a prova";
+    return "Usuario nao pode fazer a prova";
   }
 
 }
