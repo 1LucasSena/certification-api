@@ -1,4 +1,4 @@
-package com._lucassena.certification_api.modules.entities;
+package com._lucassena.certification_api.modules.students.entities;
 
 import java.util.UUID;
 
