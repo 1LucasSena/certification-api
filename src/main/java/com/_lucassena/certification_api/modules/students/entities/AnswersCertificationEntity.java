@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,15 +16,17 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Entity
 @Table(name = "answers_certification")
-public class AnswersCertificationsEntity {
+public class AnswersCertificationEntity {
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
@@ -33,6 +37,7 @@ public class AnswersCertificationsEntity {
 
   @ManyToOne
   @JoinColumn(name = "certification_id", insertable = false, updatable = false)
+  @JsonBackReference
   private CertificationStudentEntity certificationStudentEntity;
 
   @Column(name = "student_id")
