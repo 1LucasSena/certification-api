@@ -17,18 +17,15 @@ public class GetQuestionsByTechnologyUseCase {
   private QuestionRepository questionRepository;
 
   public List<QuestionResultDTO> execute(String technology) {
-    // 1. Busca as entidades brutas no banco
+
     var questions = this.questionRepository.findByTechnology(technology);
 
-    // 2. Transforma cada QuestionEntity em um QuestionResultDTO
     return questions.stream().map(question -> {
 
-      // Converte a lista de alternativas (removendo o isCorrect)
       var alternativesDTO = question.getAlternatives().stream()
           .map(alt -> new AlternativeResultDTO(alt.getId(), alt.getDescription()))
           .collect(Collectors.toList());
 
-      // Monta o DTO da Questão
       return new QuestionResultDTO(
           question.getId(),
           question.getTechnology(),

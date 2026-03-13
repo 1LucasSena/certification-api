@@ -34,20 +34,18 @@ public class StudentCertificationAnswersUseCase {
   private VerifyIfHasCertificationUseCase verifyIfHasCertificationUseCase;
 
   public CertificationStudentEntity execute(StudentCertificationAnswersDTO dto) throws Exception {
-    // Verifica se o aluno já tem certificação
+
     var hasCertification = this.verifyIfHasCertificationUseCase
         .execute(new VerifyHasCertificationDTO(dto.getEmail(), dto.getTechnology()));
     if (hasCertification) {
       throw new Exception("Voce ja retirou sua certificação");
     }
 
-    // 1. Busca as questões primeiro
     List<QuestionEntity> questionsEntity = questionRepository.findByTechnology(dto.getTechnology());
     List<AnswersCertificationEntity> answersCertificationEntities = new ArrayList<>();
 
     AtomicInteger correctAnswers = new AtomicInteger(0);
 
-    // 2. busca/cria
     var student = studentRepository.findByEmail(dto.getEmail());
     UUID studentID;
     if (student.isEmpty()) {
@@ -58,7 +56,6 @@ public class StudentCertificationAnswersUseCase {
       studentID = student.get().getId();
     }
 
-    // 3. Processa as respostas
     dto.getQuestions().stream().forEach(questionAnswer -> {
       var question = questionsEntity.stream()
           .filter(q -> q.getId().equals(UUID.fromString(questionAnswer.getQuestionId())))
@@ -84,7 +81,6 @@ public class StudentCertificationAnswersUseCase {
       answersCertificationEntities.add(answersCertificationEntity);
     });
 
-    // 4. Cria a certificação final
     CertificationStudentEntity certificationStudentEntity = CertificationStudentEntity.builder()
         .technology(dto.getTechnology())
         .studentID(studentID)

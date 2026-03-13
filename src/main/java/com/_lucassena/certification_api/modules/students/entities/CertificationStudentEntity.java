@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -51,6 +52,7 @@ public class CertificationStudentEntity {
   @OneToMany(cascade = CascadeType.ALL)
   @JoinColumn(name = "answer_certification_id")
   @JsonManagedReference
+  @JsonIgnore
   private List<AnswersCertificationEntity> answersCertificationsEntities;
 
   @CreationTimestamp
