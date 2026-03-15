@@ -140,6 +140,4 @@ mvn spring-boot:run
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **Lucas Sena (Sena)** 🚀
-
-Se este projeto foi útil para você, considere deixar uma ⭐ no repositório.
+Desenvolvido por **Lucas Sena** 🚀
