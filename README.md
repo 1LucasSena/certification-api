@@ -1,114 +1,115 @@
-# 🎓 Certification API
-
 <div align="center">
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.3-brightgreen)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
-![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-success)
+# 🎓 Certification API
+
+### Java Backend | Spring Boot | REST API
+
+API desenvolvida para gerenciamento de certificações online, permitindo que estudantes realizem testes técnicos, validem conhecimentos em tecnologias específicas e acompanhem sua posição em um ranking global de desempenho.
 
 </div>
 
-Uma API robusta e escalável desenvolvida em **Java** com **Spring Boot** para gestão de certificações online.  
-O sistema permite que alunos realizem testes técnicos, validem conhecimentos em tecnologias específicas e acompanhem sua posição em um **ranking global de desempenho**.
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-Persistence-success?style=for-the-badge)
+![PostgreSQL](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![Jackson](https://img.shields.io/badge/Jackson-JSON-blue?style=for-the-badge)
+![Lombok](https://img.shields.io/badge/Lombok-Productivity-red?style=for-the-badge)
+![Maven](https://img.shields.io/badge/Apache%20Maven-C71A36?style=for-the-badge&logo=ApacheMaven&logoColor=white)
 
 ---
 
-## 📝 Sobre o projeto
+## 🏗️ Arquitetura da Aplicação
 
-Este projeto foi desenvolvido originalmente durante o evento **NLW Expert – Trilha Java**, da **Rocketseat**.
+A aplicação foi construída com foco em organização, separação de responsabilidades e escalabilidade, contemplando os seguintes componentes principais:
 
-Além da implementação base do evento, esta versão foi adaptada e evoluída com melhorias técnicas, modernização do stack e refatorações voltadas para robustez, organização e escalabilidade.
+### **Controllers**
+Responsáveis pela exposição dos endpoints da API e pelo tratamento das requisições HTTP.
 
----
+### **Services**
+Centralizam as regras de negócio da aplicação, incluindo validação de elegibilidade, correção de respostas e processamento das certificações.
 
-## 🚀 Evoluções implementadas
+### **Repositories**
+Responsáveis pela persistência e acesso aos dados utilizando **Spring Data JPA**.
 
-Esta versão foi atualizada e otimizada com os seguintes pontos:
+### **Entities**
+Representam o domínio da aplicação e o mapeamento das estruturas persistidas no banco de dados.
 
-- Upgrade para **Java 21**
-- Migração para **Spring Boot 4.0.3**
-- Melhoria na serialização JSON com uso de `@JsonManagedReference` e `@JsonIgnore`
-- Refatoração dos controllers com `ResponseEntity`
-- Estruturação de tratamento de erros com exceções customizadas
-- Melhor organização para respostas da API
-- Otimização da lógica de elegibilidade e processamento de certificações
+### **DTOs**
+Utilizados para transporte de dados entre as camadas da aplicação, mantendo clareza e desacoplamento.
 
----
-
-## ⚙️ Funcionalidades
-
-- ✅ Validação de elegibilidade do estudante
-- ✅ Bloqueio de repetição de certificação já concluída
-- ✅ Correção automática de respostas
-- ✅ Cálculo de nota em tempo real
-- ✅ Cadastro e persistência de novos estudantes
-- ✅ Ranking global com os **Top 10 melhores desempenhos**
+### **Exceptions**
+Camada voltada ao tratamento de erros e exceções customizadas, proporcionando respostas mais consistentes para a API.
 
 ---
 
-## 🛠️ Tecnologias utilizadas
+## 🚀 Como Rodar o Projeto
 
-- **Java 21**
-- **Spring Boot 4.0.3**
-- **Spring Data JPA**
-- **PostgreSQL**
-- **Docker / Docker Compose**
-- **Lombok**
-- **Jackson**
-- **Maven**
+### **Pré-requisitos**
 
----
+- Java 21+
+- Maven 3.x
+- Docker
+- Docker Compose
 
-## 📂 Estrutura da aplicação
+### **Passo a passo**
 
-A API foi construída com foco em organização e separação de responsabilidades, contemplando:
-
-- **Controllers** para exposição dos endpoints
-- **Entities** para modelagem do domínio
-- **Repositories** para persistência com JPA
-- **DTOs** para transporte de dados
-- **Exceptions** para tratamento customizado de erros
-- **Services** para centralização das regras de negócio
-
----
-
-## 🔧 Como executar o projeto
-
-### Pré-requisitos
-
-Antes de começar, você precisa ter instalado na sua máquina:
-
-- **Java 21+**
-- **Maven 3.x**
-- **Docker**
-- **Docker Compose**
-
-### Passo a passo
-
-#### 1. Clone o repositório
-
+#### **1. Clone o repositório**
 ```bash
 git clone https://github.com/1LucasSena/certification-api.git
 cd certification-api
 ```
 
-#### 2. Suba o banco de dados
-
+#### **2. Suba o banco de dados**
 ```bash
 docker-compose up -d
 ```
 
-#### 3. Execute a aplicação
-
+#### **3. Execute a aplicação**
 ```bash
 mvn spring-boot:run
 ```
 
 ---
 
-## 📌 Endpoints principais
+## 💡 Objetivo do Projeto
+
+Este projeto foi desenvolvido originalmente durante o evento **NLW Expert – Trilha Java**, da **Rocketseat**, e posteriormente evoluído com adaptações técnicas voltadas para modernização do stack, robustez da aplicação e melhoria na organização da arquitetura.
+
+A proposta do projeto é consolidar conceitos práticos de desenvolvimento backend com Java e Spring Boot, incluindo persistência de dados, exposição de endpoints REST, serialização JSON, tratamento de exceções e estruturação de regras de negócio.
+
+---
+
+## 📌 Funcionalidades
+
+- Validação de elegibilidade do estudante
+- Bloqueio de repetição de certificações já concluídas
+- Correção automática de respostas
+- Cálculo de nota em tempo real
+- Cadastro e persistência de novos estudantes
+- Ranking global com os **Top 10 melhores desempenhos**
+
+---
+
+## ⚙️ Evoluções Implementadas
+
+Além da versão base do projeto, esta implementação recebeu melhorias importantes:
+
+- Upgrade para **Java 21**
+- Migração para **Spring Boot 4.0.3**
+- Melhoria na serialização JSON com `@JsonManagedReference` e `@JsonIgnore`
+- Refatoração dos controllers com `ResponseEntity`
+- Tratamento de erros com exceções customizadas
+- Melhor organização das respostas da API
+- Ajustes na lógica de elegibilidade e processamento das certificações
+
+---
+
+## 📌 Endpoints Principais
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
@@ -118,16 +119,7 @@ mvn spring-boot:run
 
 ---
 
-## 💡 Regras de negócio principais
-
-- Um aluno não pode repetir uma certificação já conquistada
-- O sistema valida automaticamente as respostas enviadas
-- A pontuação é calculada com base nas respostas corretas
-- O ranking considera os estudantes com melhor desempenho geral
-
----
-
-## 🧪 Possíveis melhorias futuras
+## 🧪 Possíveis Melhorias Futuras
 
 - Autenticação com JWT
 - Documentação com Swagger/OpenAPI
@@ -140,6 +132,6 @@ mvn spring-boot:run
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **Lucas Sena (Sena)** 🚀
+Desenvolvido por **Lucas Sena** 🚀
 
 Se este projeto foi útil para você, considere deixar uma ⭐ no repositório.
