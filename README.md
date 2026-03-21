@@ -133,5 +133,4 @@ Além da versão base do projeto, esta implementação recebeu melhorias importa
 ## 👨‍💻 Autor
 
 Desenvolvido por **Lucas Sena** 🚀
-
-Se este projeto foi útil para você, considere deixar uma ⭐ no repositório.
+=======
